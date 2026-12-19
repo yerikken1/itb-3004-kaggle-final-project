@@ -1,10 +1,12 @@
 """Pipeline builders. Every learned preprocessing step lives inside the pipeline."""
+from imblearn.over_sampling import SMOTE, SMOTENC, RandomOverSampler
 from imblearn.pipeline import Pipeline
+from imblearn.under_sampling import RandomUnderSampler
 from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 
 from src import config
 
@@ -49,3 +51,39 @@ def random_forest():
 
 def hist_gradient_boosting():
     return HistGradientBoostingClassifier(random_state=config.RANDOM_STATE)
+
+
+def smote():
+    return SMOTE(random_state=config.RANDOM_STATE, k_neighbors=5)
+
+
+def random_oversampler():
+    return RandomOverSampler(random_state=config.RANDOM_STATE)
+
+
+def smote_then_undersample():
+    """The paper's combination: SMOTE to a 1:2 ratio, then trim the majority to 1:1.5."""
+    return (
+        SMOTE(sampling_strategy=0.5, random_state=config.RANDOM_STATE, k_neighbors=5),
+        RandomUnderSampler(sampling_strategy=2 / 3, random_state=config.RANDOM_STATE),
+    )
+
+
+def make_smotenc_pipeline(X, model):
+    """SMOTE-NC: resample while categories are still categories, then one-hot encode."""
+    numeric, categorical = column_types(X)
+    n_num, n_cat = len(numeric), len(categorical)
+    encode = ColumnTransformer(
+        [("num", StandardScaler(), numeric), ("cat", OrdinalEncoder(), categorical)]
+    )
+    sampler = SMOTENC(
+        categorical_features=list(range(n_num, n_num + n_cat)),
+        random_state=config.RANDOM_STATE,
+        k_neighbors=5,
+    )
+    onehot = ColumnTransformer(
+        [("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False),
+          list(range(n_num, n_num + n_cat)))],
+        remainder="passthrough",
+    )
+    return Pipeline([("encode", encode), ("sampler", sampler), ("onehot", onehot), ("model", model)])
