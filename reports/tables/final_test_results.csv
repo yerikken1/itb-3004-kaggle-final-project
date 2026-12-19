@@ -1,0 +1,2 @@
+model,threshold,n_test,positives,roc_auc,pr_auc,recall,precision,f1,tn,fp,fn,tp
+LogReg C=1,0.367605,294,47,0.811526,0.583634,0.446809,0.552632,0.494118,230,17,26,21
