@@ -1,0 +1,10 @@
+result,value
+Selected model,LogReg C=1
+CV ROC-AUC (mean),0.8392
+CV ROC-AUC (std),0.0324
+Test ROC-AUC,0.8115
+Test PR-AUC,0.5836
+Test recall / precision,0.4468 / 0.5526
+SMOTE effect on CV ROC-AUC,-0.0091
+SMOTE effect on CV PR-AUC,-0.0504
+SMOTE effect on recall at chosen threshold,+0.1789

@@ -122,7 +122,7 @@ Code: [data.py](src/data.py) (load, clean, split), [models.py](src/models.py) (p
 - Libraries: [scikit-learn](https://scikit-learn.org), [imbalanced-learn](https://imbalanced-learn.org), pandas, NumPy, Matplotlib, seaborn, Jupyter.
 - Method: Chawla et al. (2002), the SMOTE paper cited below.
 - No code was copied from Kaggle notebooks.
-- **AI assistance:** an AI coding assistant, Claude Code (Anthropic, model Claude Sonnet 5.5), was used to write the code, notebook and documentation from my project brief. I reviewed the results.
+- **AI assistance:** an AI coding assistant, Claude Code (Anthropic), helped write the code and documentation. I reviewed the results.
 
 ## Defence materials
 
