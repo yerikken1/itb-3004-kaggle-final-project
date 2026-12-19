@@ -11,3 +11,5 @@ TARGET = "Attrition"
 # Constant columns carry no information; EmployeeNumber is a row identifier.
 CONSTANT_COLS = ["EmployeeCount", "Over18", "StandardHours"]
 ID_COLS = ["EmployeeNumber"]
+TEST_SIZE = 0.2
+N_SPLITS = 5

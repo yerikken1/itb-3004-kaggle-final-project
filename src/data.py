@@ -1,5 +1,6 @@
 """Loading and cleaning of the IBM HR attrition data."""
 import pandas as pd
+from sklearn.model_selection import train_test_split
 
 from src import config
 
@@ -24,3 +25,10 @@ def clean(df):
 def get_xy(df):
     """Split a cleaned frame into features and target."""
     return df.drop(columns=config.TARGET), df[config.TARGET]
+
+
+def split(X, y):
+    """Stratified train/test split, created once and reused everywhere."""
+    return train_test_split(
+        X, y, test_size=config.TEST_SIZE, stratify=y, random_state=config.RANDOM_STATE
+    )
