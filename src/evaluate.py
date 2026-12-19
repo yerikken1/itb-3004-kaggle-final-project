@@ -1,11 +1,14 @@
 """Saving results, cross-validation helpers, group metrics and plotting."""
 import numpy as np
 import pandas as pd
+from sklearn.base import clone
 from sklearn.metrics import (
+    average_precision_score,
     f1_score,
     precision_recall_curve,
     precision_score,
     recall_score,
+    roc_auc_score,
 )
 from sklearn.model_selection import StratifiedKFold
 
@@ -52,3 +55,34 @@ def best_f1_threshold(y_true, proba):
     precision, recall, thresholds = precision_recall_curve(y_true, proba)
     f1 = 2 * precision[:-1] * recall[:-1] / np.clip(precision[:-1] + recall[:-1], 1e-12, None)
     return float(thresholds[np.argmax(f1)])
+
+
+def fold_scores(pipeline, X, y, thresholds=None):
+    """Fit on each training fold and score the matching validation fold.
+
+    `thresholds` maps a column suffix to a decision threshold.
+    """
+    thresholds = thresholds or {"0.5": 0.5}
+    rows = []
+    for fold, (train_idx, valid_idx) in enumerate(get_cv().split(X, y), start=1):
+        model = clone(pipeline).fit(X.iloc[train_idx], y.iloc[train_idx])
+        proba = model.predict_proba(X.iloc[valid_idx])[:, 1]
+        y_valid = y.iloc[valid_idx]
+        row = {
+            "fold": fold,
+            "roc_auc": roc_auc_score(y_valid, proba),
+            "pr_auc": average_precision_score(y_valid, proba),
+        }
+        for suffix, threshold in thresholds.items():
+            for metric, value in threshold_metrics(y_valid, proba, threshold).items():
+                row[f"{metric}@{suffix}"] = value
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def summarise(folds, by):
+    """Mean, std, min and max of every metric over folds."""
+    metrics = [c for c in folds.columns if c not in by + ["fold"]]
+    out = folds.groupby(by, sort=False)[metrics].agg(["mean", "std", "min", "max"])
+    out.columns = [f"{metric}_{stat}" for metric, stat in out.columns]
+    return out.reset_index()
