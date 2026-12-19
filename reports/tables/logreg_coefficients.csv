@@ -1,0 +1,52 @@
+feature,coefficient
+cat__JobRole_Laboratory Technician,1.030262
+cat__OverTime_Yes,0.916122
+cat__BusinessTravel_Travel_Frequently,0.898107
+cat__JobRole_Sales Representative,0.880280
+cat__EducationField_Human Resources,0.599713
+num__YearsSinceLastPromotion,0.535576
+num__NumCompaniesWorked,0.483406
+cat__MaritalStatus_Single,0.475509
+cat__EducationField_Technical Degree,0.409957
+num__DistanceFromHome,0.383044
+cat__JobRole_Human Resources,0.327356
+cat__Department_Sales,0.301365
+num__JobLevel,0.223671
+num__YearsAtCompany,0.158587
+cat__Gender_Male,0.151214
+cat__EducationField_Marketing,0.091035
+num__PerformanceRating,0.083084
+num__MonthlyRate,0.014196
+num__Education,0.010079
+cat__BusinessTravel_Travel_Rarely,0.005570
+num__HourlyRate,-0.008217
+cat__Department_Human Resources,-0.011848
+cat__JobRole_Manager,-0.043251
+cat__JobRole_Sales Executive,-0.052636
+cat__EducationField_Life Sciences,-0.109030
+num__PercentSalaryHike,-0.121403
+num__MonthlyIncome,-0.138738
+cat__Gender_Female,-0.163888
+num__DailyRate,-0.177323
+num__TrainingTimesLastYear,-0.185116
+cat__MaritalStatus_Married,-0.190572
+cat__JobRole_Research Scientist,-0.194114
+num__RelationshipSatisfaction,-0.286137
+cat__EducationField_Medical,-0.289229
+num__StockOptionLevel,-0.293648
+cat__MaritalStatus_Divorced,-0.297611
+num__WorkLifeBalance,-0.300252
+cat__Department_Research & Development,-0.302192
+num__YearsInCurrentRole,-0.345078
+cat__JobRole_Manufacturing Director,-0.347107
+num__JobInvolvement,-0.357789
+num__YearsWithCurrManager,-0.391808
+num__Age,-0.408286
+num__JobSatisfaction,-0.412518
+num__EnvironmentSatisfaction,-0.471657
+num__TotalWorkingYears,-0.520362
+cat__JobRole_Healthcare Representative,-0.579318
+cat__EducationField_Other,-0.715120
+cat__BusinessTravel_Non-Travel,-0.916351
+cat__OverTime_No,-0.928796
+cat__JobRole_Research Director,-1.034146

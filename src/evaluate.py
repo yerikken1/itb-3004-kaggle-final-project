@@ -86,3 +86,29 @@ def summarise(folds, by):
     out = folds.groupby(by, sort=False)[metrics].agg(["mean", "std", "min", "max"])
     out.columns = [f"{metric}_{stat}" for metric, stat in out.columns]
     return out.reset_index()
+
+
+def group_metrics(y_true, proba, threshold, groups, group_name):
+    """Test errors per group: size, positives, ROC-AUC, recall and false positive rate."""
+    frame = pd.DataFrame(
+        {"y": np.asarray(y_true), "p": np.asarray(proba), "g": np.asarray(groups)}
+    )
+    rows = []
+    for value, part in frame.groupby("g", sort=False):
+        pred = part["p"] >= threshold
+        positives = int(part["y"].sum())
+        negatives = len(part) - positives
+        both = positives > 0 and negatives > 0
+        rows.append(
+            {
+                "grouping": group_name,
+                "group": value,
+                "n": len(part),
+                "positives": positives,
+                "roc_auc": roc_auc_score(part["y"], part["p"]) if both else np.nan,
+                "roc_auc_note": "" if both else "N/A: only one class in group",
+                "recall": float(pred[part["y"] == 1].mean()) if positives else np.nan,
+                "false_positive_rate": float(pred[part["y"] == 0].mean()) if negatives else np.nan,
+            }
+        )
+    return pd.DataFrame(rows)

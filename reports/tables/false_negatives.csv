@@ -1,0 +1,6 @@
+predicted_risk,Age,JobRole,OverTime,MonthlyIncome,JobLevel,YearsAtCompany,TotalWorkingYears,StockOptionLevel,JobSatisfaction,EnvironmentSatisfaction,JobInvolvement,MaritalStatus,BusinessTravel,NumCompaniesWorked
+0.000634,53,Manufacturing Director,No,10169,3,33,34,1,4,3,2,Married,Travel_Rarely,0
+0.003037,58,Healthcare Representative,No,10312,3,40,40,1,4,4,3,Married,Travel_Rarely,1
+0.016225,41,Research Director,No,19545,5,22,23,0,3,2,3,Married,Travel_Rarely,1
+0.038163,58,Research Scientist,No,2479,1,1,7,0,3,4,3,Single,Travel_Rarely,4
+0.050870,29,Research Scientist,No,2058,1,6,7,0,3,3,3,Single,Travel_Rarely,0
